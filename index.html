@@ -111,6 +111,25 @@
   }
   #searchpill .logo-pin{flex:0 0 30px;width:30px;display:flex;overflow:hidden;
     transition:width .3s cubic-bezier(.32,.9,.3,1),flex-basis .3s cubic-bezier(.32,.9,.3,1),opacity .2s ease,transform .3s ease}
+  /* isotipo tocable: salta elástico (squash and stretch, colita
+     incluida) y suena el sonido oficial de dryve */
+  .dryve-logo-tap{padding:0;margin:0;line-height:0;display:flex;align-items:center;
+    justify-content:center;cursor:pointer;border-radius:50%;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .dryve-logo-tap:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+  .menu-logo,.auth-logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #searchpill .logo-pin.logo-jump{overflow:visible}
+  .logo-jump{animation:dryve-logo-jump .68s cubic-bezier(.34,1.4,.64,1);
+    transform-origin:50% 92%}
+  @keyframes dryve-logo-jump{
+    0%{transform:translateY(0) scale(1,1) rotate(0deg)}
+    16%{transform:translateY(3px) scale(1.2,.76) rotate(0deg)}
+    38%{transform:translateY(-17px) scale(.87,1.17) rotate(-5deg)}
+    54%{transform:translateY(0) scale(1.1,.9) rotate(2.5deg)}
+    69%{transform:translateY(-8px) scale(.95,1.08) rotate(-2deg)}
+    83%{transform:translateY(0) scale(1.04,.96) rotate(1deg)}
+    100%{transform:translateY(0) scale(1,1) rotate(0deg)}
+  }
   #searchpill .word{font-size:21px;font-weight:800;letter-spacing:-.8px;line-height:1;flex:0 0 62px;width:62px;
     overflow:hidden;transition:width .3s cubic-bezier(.32,.9,.3,1),flex-basis .3s cubic-bezier(.32,.9,.3,1),opacity .2s ease,transform .3s ease}
   #searchpill .word .y{color:var(--accent)}
@@ -1572,8 +1591,6 @@
     transition:bottom .3s cubic-bezier(.32,.9,.3,1);
   }
   body.nav-on #companion.on{display:flex}
-  body.nav-on.music-open #companion{bottom:calc(252px + var(--safe-b))}
-  body.nav-on.music-expanded #companion{display:none}
   #companion-car{
     width:86px;height:86px;flex:0 0 86px;padding:0;line-height:0;
     filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));
@@ -1629,106 +1646,10 @@
   #companion-close svg{width:14px;height:14px}
   @media (max-width:700px){
     #companion{bottom:calc(112px + var(--safe-b))}
-    body.nav-on.music-open #companion{bottom:calc(248px + var(--safe-b))}
     #companion-car{width:72px;height:72px;flex-basis:72px}
     #companion-text{font-size:15px}
     #companion-bubble{padding:10px 33px 11px 14px;margin-bottom:12px}
   }
-
-  /* ---------- música: menú + mini reproductor ---------- */
-  .music-intro{color:var(--muted);font-weight:600;font-size:14px;line-height:1.5;margin:0 0 11px}
-  .music-services{display:flex;flex-direction:column;gap:8px}
-  .music-row{
-    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-    background:var(--panel-2);border:2px solid var(--border);border-radius:18px;
-    padding:11px 13px;color:var(--text);
-    transition:border-color .15s ease,transform .15s ease;
-  }
-  .music-row:active{transform:scale(.985)}
-  .music-row.sel{border-color:var(--svc)}
-  .music-logo{
-    flex:0 0 46px;width:46px;height:46px;border-radius:14px;
-    display:flex;align-items:center;justify-content:center;line-height:0;
-  }
-  .music-logo svg{width:30px;height:30px;display:block}
-  .music-row .mr-main{flex:1;min-width:0}
-  .music-row .mr-name{display:block;font-size:16px;font-weight:800}
-  .music-row .mr-sub{display:block;color:var(--muted);font-size:12.5px;font-weight:700;
-    line-height:1.35;margin-top:1px}
-  .music-row .mr-state{
-    flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.4px;
-    text-transform:uppercase;border-radius:99px;padding:4px 9px;
-    background:var(--panel-3);color:var(--muted);
-  }
-  .music-row .mr-state.ready{background:var(--accent);color:var(--accent-ink)}
-  .music-switch-row{display:flex;gap:8px;margin-top:10px}
-  .music-chip{
-    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
-    min-height:44px;padding:6px 8px;border-radius:14px;
-    background:var(--panel-2);border:2px solid var(--border);color:var(--text);
-    font-size:13.5px;font-weight:800;transition:transform .15s ease;
-  }
-  .music-chip:active{transform:scale(.96)}
-  .music-chip.sel{border-color:var(--svc)}
-  .music-chip .music-logo{flex-basis:26px;width:26px;height:26px;border-radius:8px}
-  .music-chip .music-logo svg{width:18px;height:18px}
-  .music-clear{
-    display:block;margin:12px auto 0;padding:6px 10px;
-    color:#ff8a80;font-size:14px;font-weight:800;
-  }
-  #music-panel{
-    position:fixed;z-index:56;left:10px;
-    bottom:calc(14px + var(--safe-b));
-    width:min(400px,calc(100vw - 20px));
-    background:var(--panel);border:1px solid var(--border);border-radius:22px;
-    box-shadow:var(--shadow);display:none;overflow-y:auto;overflow-x:hidden;
-    max-height:min(700px,calc(100dvh - 28px));
-  }
-  body.nav-on #music-panel{
-    bottom:calc(116px + var(--safe-b));
-    width:min(380px,calc(100vw - 88px));
-    max-height:min(700px,calc(100dvh - 132px));
-  }
-  body.nav-on #music-panel.expanded{width:min(460px,calc(100vw - 20px))}
-  #music-panel.open{display:block;animation:musicIn .3s cubic-bezier(.32,.9,.3,1)}
-  #music-panel.expanded{width:min(460px,calc(100vw - 20px))}
-  @keyframes musicIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-  .music-panel-head{
-    display:flex;align-items:center;gap:10px;padding:11px 12px 10px;
-  }
-  .music-panel-head .music-logo{flex-basis:40px;width:40px;height:40px;border-radius:12px}
-  .music-panel-head .music-logo svg{width:26px;height:26px}
-  .music-panel-head .mp-main{flex:1;min-width:0}
-  .music-panel-head .mp-name{display:block;font-size:15.5px;font-weight:800;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .music-panel-head .mp-sub{display:block;color:var(--muted);font-size:12px;
-    font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mp-btn{
-    flex:0 0 auto;width:40px;height:40px;border-radius:50%;
-    background:var(--panel-2);border:1px solid var(--border);color:var(--text);
-    display:flex;align-items:center;justify-content:center;
-    transition:transform .15s ease;
-  }
-  .mp-btn[hidden]{display:none}
-  .mp-btn:active{transform:scale(.92)}
-  .mp-btn svg{width:19px;height:19px}
-  #music-play{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  #music-frame-wrap{background:#101216;line-height:0}
-  #music-frame-wrap iframe{width:100%;border:0;display:block}
-  #music-panel-body{overflow-y:auto;max-height:calc(78dvh - 62px)}
-  .music-gate-sub{color:var(--muted);font-weight:600;font-size:13.5px;
-    line-height:1.45;margin:0 14px 12px}
-  .music-foot-note{padding:10px 12px 12px}
-  .music-foot-note .mf-note{color:var(--muted-2);font-size:12px;font-weight:600;
-    line-height:1.45;margin-top:9px;text-align:center}
-  .music-open-ext{
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    height:52px;border-radius:16px;
-    background:var(--svc,#a3e635);color:#fff;font-size:16px;font-weight:800;
-    text-decoration:none;transition:transform .15s ease;
-  }
-  .music-open-ext:active{transform:scale(.97)}
-  .music-open-ext svg{width:20px;height:20px}
 
   /* ---------- dock de navegación compacto en celular ----------
      En pantallas anchas (iPad/tablet) la columna queda como siempre y
@@ -1791,7 +1712,7 @@
   <button class="round-btn" id="btn-menu" aria-label="Abrir menú"><span data-wicon="menu" data-size="26"></span></button>
   <div id="searchpill">
     <button id="search-back" aria-label="Cerrar buscador"><span data-wicon="arrowLeft" data-size="21"></span></button>
-    <span class="logo-pin" id="logo-pin"></span>
+    <button type="button" class="logo-pin dryve-logo-tap" id="logo-pin" aria-label="Logo de dryve: tócalo y suena el sonido oficial" title="dryve"></button>
     <span class="word">dr<span class="y">y</span>ve</span>
     <span class="beta">beta</span>
     <span class="divider"></span>
@@ -1849,7 +1770,7 @@
 <aside id="menu" aria-label="Menú de dryve" inert>
   <div id="menu-scroll">
     <div class="menu-logo">
-      <span id="menu-logo-pin"></span>
+      <button type="button" class="dryve-logo-tap" id="menu-logo-pin" aria-label="Logo de dryve: tócalo y suena el sonido oficial" title="dryve"></button>
       <span class="word">dr<span class="y">y</span>ve</span>
       <span class="beta">beta</span>
     </div>
@@ -1946,9 +1867,6 @@
       <span class="pr-switch" aria-hidden="true"></span>
     </button>
 
-    <div class="menu-h"><span data-wicon="music" data-bubble="#1db954" data-size="32"></span> Música</div>
-    <div id="music-box"></div>
-
     <div class="menu-h"><span data-wicon="bookmark" data-bubble="#f5b921" data-size="32"></span> Guardados</div>
     <div id="saved-list" class="menu-list"></div>
 
@@ -1983,7 +1901,6 @@
     <button class="round-btn nav-extra" id="nav-list-btn" aria-label="Ver todas las indicaciones"><span data-wicon="list" data-size="25"></span></button>
     <button class="round-btn nav-extra" id="nav-layers" aria-label="Cambiar a satélite o mapa oscuro"><span data-wicon="layers" data-size="25"></span></button>
     <button class="round-btn nav-extra" id="nav-view" aria-label="Cambiar entre vista 2D plana y 3D inclinada" aria-pressed="false"><span class="v2 on">2D</span><span class="sep">/</span><span class="v3">3D</span></button>
-    <button class="round-btn nav-extra" id="nav-music" aria-label="Abrir la ventana de música"><span data-wicon="music" data-size="26"></span></button>
     <button class="round-btn nav-extra" id="nav-garage" aria-label="Mi garaje de carros"><span data-wicon="car" data-size="28"></span></button>
     <button id="nav-dock-toggle" aria-label="Mostrar más botones de navegación" aria-expanded="false" aria-controls="nav-side"><span data-wicon="chevronUp" data-size="22"></span></button>
     <button class="round-btn" id="nav-recenter" aria-label="Centrar en mi ubicación"><span data-wicon="locate" data-size="27"></span></button>
@@ -2027,22 +1944,6 @@
   </div>
 </div>
 
-<section id="music-panel" aria-label="Música de dryve">
-  <div class="music-panel-head">
-    <span id="music-head-logo"></span>
-    <span class="mp-main">
-      <span class="mp-name" id="music-head-name">Música</span>
-      <span class="mp-sub" id="music-head-sub">Conecta tu cuenta para escuchar</span>
-    </span>
-    <button class="mp-btn" id="music-play" aria-label="Reproducir" hidden></button>
-    <button class="mp-btn" id="music-expand" aria-label="Expandir reproductor"><span data-wicon="chevronUp" data-size="19"></span></button>
-    <button class="mp-btn" id="music-close" aria-label="Esconder reproductor"><span data-wicon="x" data-size="19"></span></button>
-  </div>
-  <div id="music-panel-body"></div>
-  <div id="music-frame-wrap" hidden></div>
-  <div class="music-foot-note" id="music-foot" hidden></div>
-</section>
-
 <div id="pick-banner" role="status">
   <p>Toca el mapa para marcar tu punto de partida.</p>
   <button id="pick-cancel">Cancelar</button>
@@ -2052,7 +1953,7 @@
   <div class="auth-card">
     <button id="auth-close" aria-label="Cerrar"><span data-wicon="x" data-size="19"></span></button>
     <div id="auth-main-view">
-    <div class="auth-logo"><span id="auth-logo-pin"></span>
+    <div class="auth-logo"><button type="button" class="dryve-logo-tap" id="auth-logo-pin" aria-label="Logo de dryve: tócalo y suena el sonido oficial" title="dryve"></button>
       <span class="word">dr<span class="y">y</span>ve</span></div>
     <h2 id="auth-title">Inicia sesión</h2>
     <p class="auth-sub" id="auth-sub">Tus puntos, carros, lugares guardados y ajustes se guardan en tu cuenta y aparecen en cualquier dispositivo.</p>
@@ -2414,7 +2315,7 @@ var ACCOUNT_SYNC_KEYS = {
   "dryve.saved":1, "dryve.recents":1, "dryve.garage":1,
   "dryve.appearance":1, "dryve.color":1, "dryve.layer":1,
   "dryve.view3d":1, "dryve.presence":1, "dryve.transport":1,
-  "dryve.home":1, "dryve.work":1, "dryve.music":1, "dryve.companion":1
+  "dryve.home":1, "dryve.work":1, "dryve.companion":1
 };
 function store(key, val){
   try{
@@ -2505,125 +2406,6 @@ function setPresenceMode(mode){
    menú y queda guardado en el dispositivo (y en tu cuenta). */
 var companionOn = store("dryve.companion") !== false;
 
-/* ================= música (Spotify / Apple Music / Amazon Music) =================
-   Como en Waze: la primera vez conectas tu cuenta iniciando sesión en
-   el servicio elegido y de ahí en adelante tocas la música y se abre la
-   ventana de tu app con la música lista para sonar, sin pegar ningún
-   enlace. Spotify abre con
-   el Top 50 Global y Apple Music con Today's Hits en su reproductor
-   oficial dentro de dryve; el botón «Abrir mi Spotify» lleva a tu
-   biblioteca y tus playlists en tu cuenta (ahí Spotify pide la sesión
-   si hace falta, dryve nunca ve tu contraseña). Si en una versión
-   anterior guardaste un enlace, esa música sigue sonando en la ventana. */
-var MUSIC_SERVICES = {
-  spotify:{name:"Spotify", color:"#1db954", ink:"#ffffff",
-    loginUrl:"https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2Fcollection%2Fplaylists",
-    homeUrl:"https://open.spotify.com/",
-    libraryUrl:"https://open.spotify.com/collection/playlists",
-    defaultLink:{kind:"playlist", id:"37i9dQZEVXbMDoHDwVN2tF", label:"Top 50 Global",
-      embed:"https://open.spotify.com/embed/playlist/37i9dQZEVXbMDoHDwVN2tF?utm_source=generator",
-      open:"https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF"},
-    logo:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1db954"/>' +
-      '<path d="M13.5 19.2c7.2-2.2 15-1.7 21.4 1.5M14.6 25.6c6-1.8 12.4-1.3 17.7 1.3M15.6 31.6c4.9-1.4 10-1 14.3 1.1" fill="none" stroke="#121212" stroke-width="3.6" stroke-linecap="round"/></svg>'},
-  apple:{name:"Apple Music", color:"#fa2d48", ink:"#ffffff",
-    loginUrl:"https://music.apple.com/",
-    homeUrl:"https://music.apple.com/",
-    libraryUrl:"https://music.apple.com/",
-    defaultLink:{kind:"playlist", id:"pl.f4d106fed2bd41149aaacabb233eb5eb", label:"Today's Hits",
-      embed:"https://embed.music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",
-      open:"https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb"},
-    logo:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M31 8v21.2" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round"/>' +
-      '<path d="M31 8c4.6.7 8 3.4 9.4 7.6-3.2-2-6.4-2.8-9.4-2.4Z" fill="#ffffff"/>' +
-      '<ellipse cx="23.5" cy="33" rx="7.6" ry="5.8" fill="#ffffff" transform="rotate(-14 23.5 33)"/></svg>'},
-  amazon:{name:"Amazon Music", color:"#00a8e1", ink:"#ffffff",
-    loginUrl:"https://music.amazon.com/",
-    homeUrl:"https://music.amazon.com/",
-    libraryUrl:"https://music.amazon.com/",
-    defaultLink:null,
-    logo:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 7v19" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>' +
-      '<path d="M29 7c4.2.6 7.3 3 8.6 6.8-2.9-1.8-5.8-2.5-8.6-2.1Z" fill="#ffffff"/>' +
-      '<ellipse cx="22" cy="29.5" rx="7" ry="5.3" fill="#ffffff" transform="rotate(-14 22 29.5)"/>' +
-      '<path d="M9 38.5c8.6 4.4 20 4.4 28.6-.6" fill="none" stroke="#ff9900" stroke-width="3.6" stroke-linecap="round"/>' +
-      '<path d="M34.6 34.6l4.6 2.2-3.4 3.6Z" fill="#ff9900"/></svg>'}
-};
-function musicKindLabel(kind){
-  return {playlist:"Playlist", album:"Álbum", track:"Canción", song:"Canción",
-          artist:"Artista", episode:"Episodio", show:"Podcast"}[kind] || "Música";
-}
-function parseMusicLink(service, raw){
-  if (!raw || typeof raw !== "string") return null;
-  var text = raw.trim();
-  var srcMatch = /src=["']([^"']+)["']/i.exec(text);
-  if (srcMatch) text = srcMatch[1];
-  var url = null;
-  try{ url = new URL(text); }catch(e){ url = null; }
-  if (service === "spotify"){
-    var uri = /^spotify:(track|album|playlist|artist|episode|show):([A-Za-z0-9]+)$/.exec(text);
-    var m = uri || (url && /(^|\.)spotify\.com$/i.test(url.hostname)
-      ? /\/(?:embed\/|intl-[a-z]{2}\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]+)/.exec(url.pathname)
-      : null);
-    if (!m) return null;
-    return {kind:m[1], id:m[2],
-      embed:"https://open.spotify.com/embed/" + m[1] + "/" + m[2] + "?utm_source=generator",
-      open:"https://open.spotify.com/" + m[1] + "/" + m[2]};
-  }
-  if (service === "apple"){
-    if (!url || !/(^|\.)music\.apple\.com$/i.test(url.hostname)) return null;
-    var am = /\/(album|playlist|song|artist)\//.exec(url.pathname);
-    if (!am) return null;
-    var embed = "https://embed.music.apple.com" + url.pathname +
-      (url.searchParams.get("i") ? "?i=" + encodeURIComponent(url.searchParams.get("i")) : "");
-    return {kind:am[1], id:url.pathname, embed:embed,
-      open:"https://music.apple.com" + url.pathname + url.search};
-  }
-  if (service === "amazon"){
-    if (!url || !/(^|\.)(music\.amazon|amazon)\.[a-z.]+$/i.test(url.hostname)) return null;
-    if (/\/playlists?\//.test(url.pathname) || /\/my\/playlists\//.test(url.pathname)){
-      /* Amazon no deja incrustar playlists: se abre en su app, sin fingir */
-      return {kind:"playlist", id:url.pathname, embed:null, open:url.href};
-    }
-    var asin = url.searchParams.get("trackAsin") || null;
-    var kind = asin ? "track" : null;
-    if (!asin){
-      var zm = /\/(albums|tracks|artists|embed|dp|gp\/product)\/([A-Z0-9]{10})/.exec(url.pathname);
-      if (zm){
-        asin = zm[2];
-        kind = zm[1] === "albums" ? "album" : zm[1] === "artists" ? "artist" : "track";
-      }
-    }
-    if (!asin || !/^[A-Z0-9]{10}$/.test(asin)) return null;
-    return {kind:kind || "track", id:asin,
-      embed:"https://music.amazon.com/embed/" + asin + "/",
-      open:"https://music.amazon.com/" + (kind === "album" ? "albums" : kind === "artist" ? "artists" : "tracks") + "/" + asin};
-  }
-  return null;
-}
-function cleanMusicEntry(service, entry){
-  entry = entry || {};
-  var link = null;
-  if (entry.link && entry.link.open) link = parseMusicLink(service, entry.link.open);
-  return {loginDone: entry.loginDone === true, link: link};
-}
-function cleanMusicState(s){
-  s = s || {};
-  var out = {selected: MUSIC_SERVICES[s.selected] ? s.selected : null, services:{}};
-  Object.keys(MUSIC_SERVICES).forEach(function(id){
-    out.services[id] = cleanMusicEntry(id, (s.services || {})[id]);
-  });
-  return out;
-}
-var musicState = cleanMusicState(store("dryve.music"));
-function saveMusic(){
-  store("dryve.music", musicState);
-}
-function musicEntry(id){ return musicState.services[id]; }
-function currentMusicService(){
-  return MUSIC_SERVICES[musicState.selected] ? musicState.selected : "spotify";
-}
-function musicLinkFor(id){
-  return musicEntry(id).link || MUSIC_SERVICES[id].defaultLink;
-}
-
 /* verde lima sólido es el color principal de dryve: se fuerza como
    predeterminado aunque antes hubiera otro guardado (naranja) */
 var accentName = "lime";
@@ -2688,6 +2470,99 @@ function logoPin(size){
 }
 $("#logo-pin").innerHTML = logoPin(30);
 $("#menu-logo-pin").innerHTML = logoPin(44);
+
+/* ================= sonido oficial de dryve =================
+   El audio que eligió Emir (extraído de su video), guardado como
+   asset propio para que suene al instante y sin conexión. Suena
+   solo en momentos importantes: llegar al destino, iniciar una
+   ruta, guardar un lugar, comprar/equipar un carro, enviar un
+   reporte y tocar el logo. Si la voz de navegación está en
+   silencio, no suena. */
+var dryveSound = null;
+var dryveSoundUnlocked = false;
+var dryveSoundSeq = 0;
+try{
+  dryveSound = new Audio("data:application/octet-stream;base64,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qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//tgZOyA8wY9UvsMGsoAAA0gAAABDQ0zSewkbuAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//sgZPgP8zsvUPsMGyoAAA0gAAABAAABpAAAACAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==");
+  dryveSound.preload = "auto";
+  dryveSound.volume = 0.95;
+  dryveSound.load();
+}catch(e){ dryveSound = null; }
+function dryveSoundMuted(){
+  /* nav se declara más abajo; antes de navegar no hay silencio */
+  return typeof nav !== "undefined" && !!nav && nav.voiceOn === false;
+}
+function playDryveSound(){
+  if (!dryveSound || dryveSoundMuted()) return;
+  dryveSoundSeq++;
+  try{
+    dryveSound.muted = false;
+    dryveSound.pause();
+    dryveSound.currentTime = 0;
+    var p = dryveSound.play();
+    if (p && p.then){
+      p.then(function(){ dryveSoundUnlocked = true; })
+       .catch(function(){});
+    } else {
+      dryveSoundUnlocked = true;
+    }
+  }catch(e){}
+}
+/* desbloqueo de audio: en el primer toque se reproduce en silencio
+   un instante para que luego suene solo al llegar al destino o al
+   confirmarse un reporte. Si ese primer toque es el logo u otro
+   botón importante, su propio clic ya lo desbloquea sonando. */
+function unlockDryveSound(e){
+  if (dryveSoundUnlocked || !dryveSound) return;
+  if (e && e.target && e.target.closest &&
+      e.target.closest(".dryve-logo-tap,.menu-logo,.auth-logo")) return;
+  var seq = dryveSoundSeq;
+  try{
+    dryveSound.muted = true;
+    var p = dryveSound.play();
+    var done = function(){
+      if (seq !== dryveSoundSeq) return; /* ya suena de verdad */
+      dryveSoundUnlocked = true;
+      try{ dryveSound.pause(); dryveSound.currentTime = 0; }catch(err){}
+      dryveSound.muted = false;
+    };
+    if (p && p.then) p.then(done).catch(function(){ dryveSound.muted = false; });
+    else done();
+  }catch(err){ dryveSound.muted = false; }
+}
+document.addEventListener("pointerdown", unlockDryveSound, true);
+document.addEventListener("touchend", unlockDryveSound, true);
+document.addEventListener("keydown", unlockDryveSound, true);
+
+/* tocar el logo/isotipo: salto elástico + sonido oficial, las
+   veces que quieras seguidas (cada toque reinicia salto y sonido) */
+function dryveLogoJump(pin){
+  playDryveSound();
+  if (!pin) return;
+  pin.classList.remove("logo-jump");
+  void pin.offsetWidth; /* reinicia la animación en toques seguidos */
+  pin.classList.add("logo-jump");
+}
+["#logo-pin", "#menu-logo-pin", "#auth-logo-pin"].forEach(function(sel){
+  var pin = $(sel);
+  if (!pin) return;
+  pin.addEventListener("animationend", function(){
+    pin.classList.remove("logo-jump");
+  });
+});
+$("#logo-pin").addEventListener("click", function(e){
+  e.stopPropagation();
+  dryveLogoJump(this);
+});
+/* en el menú y en la cuenta, tocar cualquier parte del logo
+   (isotipo o palabra dryve) hace saltar el isotipo */
+[[".menu-logo", "#menu-logo-pin"], [".auth-logo", "#auth-logo-pin"]]
+.forEach(function(pair){
+  var box = document.querySelector(pair[0]);
+  if (!box) return;
+  box.addEventListener("click", function(){
+    dryveLogoJump($(pair[1]));
+  });
+});
 
 /* ================= color principal ================= */
 function applyAccent(name, announce){
@@ -4324,6 +4199,7 @@ function showPlace(place){
       toast("Quitado de guardados");
     } else {
       saved.unshift(place);
+      playDryveSound();
       toast("Guardado en dryve");
     }
     store("dryve.saved", saved);
@@ -4511,6 +4387,7 @@ function showPinPlace(place){
       toast("Quitado de guardados");
     } else {
       saved.unshift(cleanPlaceForSave(place));
+      playDryveSound();
       toast("Punto guardado en dryve");
     }
     store("dryve.saved", saved);
@@ -5748,6 +5625,7 @@ function bindPlaceReport(place){
       icons();
       $("#place-report-done").addEventListener("click", closePanel);
       awardPoints(20, "Reportaste un lugar");
+      playDryveSound();
       toast("Reporte enviado: gracias por avisar");
     }).catch(function(err){
       sending = false;
@@ -7584,7 +7462,10 @@ function navArrived(){
     ". Ganaste 200 puntos por llegar.";
   $("#nav-arrived").classList.add("open");
   icons();
-  speak("Llegaste a " + routeState.place.name);
+  playDryveSound();
+  var arrivedName = routeState.place.name;
+  setTimeout(function(){ speak("Llegaste a " + arrivedName); },
+    dryveSoundMuted() ? 0 : 1050);
   if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
 }
 function navReroute(lat, lng){
@@ -7713,6 +7594,7 @@ function startNavigation(){
     toast("Este dispositivo no comparte ubicación, así que no puede guiarte en vivo.", 4200);
     return;
   }
+  playDryveSound();
   setTransport(routeState.mode);
   var routePresenceMode = presenceModeForTransport(routeState.mode);
   if (routePresenceMode) setPresenceMode(routePresenceMode);
@@ -8146,323 +8028,6 @@ $("#companion-car").addEventListener("click", function(){ showCompanionPhrase(tr
 $("#companion-close").addEventListener("click", function(){ setCompanion(false, true); });
 $("#companion-toggle").addEventListener("click", function(){ setCompanion(!companionOn, true); });
 
-/* ================= música: interfaz y reproductor ================= */
-var musicPanelOpen = false;
-var musicExpanded = false;
-var musicFrameKey = null;
-var spotifyApi = null;
-var spotifyController = null;
-var spotifyApiLoading = false;
-var spotifyPaused = true;
-
-function musicLogoHTML(id){
-  var svc = MUSIC_SERVICES[id];
-  var bg = id === "spotify" ? "#121212" : svc.color;
-  return '<span class="music-logo" style="background:' + bg + '" aria-hidden="true">' +
-    svc.logo + '</span>';
-}
-function musicRowHTML(id){
-  var svc = MUSIC_SERVICES[id], entry = musicEntry(id);
-  var sel = currentMusicService() === id;
-  var sub = !entry.loginDone
-    ? "Toca para conectar tu cuenta: inicias sesión y se abre su ventana"
-    : entry.link
-    ? "Se abre su ventana con tu " + musicKindLabel(entry.link.kind).toLowerCase() + " guardado"
-    : id === "spotify" ? "Se abre su ventana con el Top 50 Global, sin pegar enlaces"
-    : id === "apple" ? "Se abre su ventana con Today's Hits, sin pegar enlaces"
-    : "Se abre tu Amazon Music con tu música";
-  return '<button class="music-row' + (sel ? " sel" : "") +
-    '" data-music-service="' + id + '" style="--svc:' + svc.color + '">' +
-    musicLogoHTML(id) +
-    '<span class="mr-main"><span class="mr-name">' + svc.name + '</span>' +
-    '<span class="mr-sub">' + sub + '</span></span>' +
-    '<span class="mr-state' + (entry.loginDone ? " ready" : "") + '">' +
-    (!entry.loginDone ? "Conectar" : sel ? "Tu app" : "Abrir") + '</span>' +
-    '</button>';
-}
-function openMusicWindow(id){
-  musicState.selected = id;
-  saveMusic();
-  renderMusicMenu();
-  setMenu(false);
-  openMusicPanel();
-}
-function bindMusicRows(root){
-  root.querySelectorAll("[data-music-service]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      openMusicWindow(btn.dataset.musicService);
-    });
-  });
-}
-function renderMusicMenu(){
-  var box = $("#music-box");
-  if (!box) return;
-  var anySaved = Object.keys(MUSIC_SERVICES).some(function(id){
-    return musicEntry(id).loginDone || !!musicEntry(id).link;
-  });
-  box.innerHTML =
-    '<p class="music-intro">Como en Waze: conecta tu app iniciando sesión una vez y su ventana ' +
-    'se abre con la música lista para sonar. Nada de pegar enlaces.</p>' +
-    '<div class="music-services">' +
-    Object.keys(MUSIC_SERVICES).map(musicRowHTML).join("") + '</div>' +
-    (anySaved ? '<button class="music-clear" id="music-clear-all">Desconectar mis apps de música</button>' : "");
-  icons();
-  bindMusicRows(box);
-  var clear = $("#music-clear-all");
-  if (clear) clear.addEventListener("click", function(){
-    musicState = cleanMusicState({selected: musicState.selected});
-    saveMusic();
-    musicFrameKey = null;
-    renderMusicMenu();
-    if (musicPanelOpen) showMusicPlayer();
-    toast("Apps de música desconectadas. Toca una para conectarla otra vez.", 3400);
-  });
-}
-function musicFrameHeight(id, kind){
-  if (id === "spotify") return musicExpanded ? 352 : 80;
-  if (id === "apple") return musicExpanded ? 400 : (kind === "song" || kind === "track" ? 150 : 190);
-  return musicExpanded ? 290 : 190;
-}
-function setMusicHead(id, sub){
-  var svc = MUSIC_SERVICES[id];
-  $("#music-head-logo").innerHTML = musicLogoHTML(id);
-  $("#music-head-name").textContent = svc.name;
-  $("#music-head-sub").textContent = sub;
-  $("#music-panel").style.setProperty("--svc", svc.color);
-}
-function positionCompanionForMusic(){
-  var comp = $("#companion");
-  if (!musicPanelOpen || musicExpanded){
-    comp.style.bottom = "";
-    return;
-  }
-  var panel = $("#music-panel");
-  var base = document.body.classList.contains("nav-on") ? 116 : 14;
-  comp.style.bottom = "calc(" + (base + panel.offsetHeight + 10) +
-    "px + var(--safe-b))";
-}
-function renderMusicFoot(id, connected){
-  var svc = MUSIC_SERVICES[id];
-  var foot = $("#music-foot");
-  foot.hidden = false;
-  foot.innerHTML =
-    (connected
-      ? '<a class="music-open-ext" style="--svc:' + svc.color + '" href="' + svc.libraryUrl +
-        '" target="_blank" rel="noopener">' + wicon("external", 20) +
-        'Abrir mi ' + svc.name + '</a>'
-      : "") +
-    '<div class="music-switch-row" role="group" aria-label="Cambiar de app de música">' +
-    Object.keys(MUSIC_SERVICES).map(function(other){
-      var o = MUSIC_SERVICES[other];
-      return '<button class="music-chip' + (other === id ? " sel" : "") +
-        '" data-music-switch="' + other + '" style="--svc:' + o.color +
-        '" aria-pressed="' + (other === id) + '">' + musicLogoHTML(other) +
-        '<span>' + o.name + '</span></button>';
-    }).join("") + '</div>' +
-    (connected
-      ? '<div class="mf-note">Tu biblioteca y tus playlists están en tu cuenta de ' + svc.name +
-        ': ábrela con el botón y ahí suena tu música. dryve nunca ve tu contraseña.</div>'
-      : "");
-  icons();
-  foot.querySelectorAll("[data-music-switch]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      if (btn.dataset.musicSwitch === currentMusicService()) return;
-      musicState.selected = btn.dataset.musicSwitch;
-      saveMusic();
-      renderMusicMenu();
-      showMusicPlayer();
-    });
-  });
-}
-function renderMusicConnect(id){
-  var svc = MUSIC_SERVICES[id];
-  setMusicHead(id, "Conecta tu cuenta para escuchar");
-  $("#music-frame-wrap").hidden = true;
-  $("#music-play").hidden = true;
-  var body = $("#music-panel-body");
-  body.hidden = false;
-  body.innerHTML =
-    '<div style="padding:6px 14px 14px;text-align:center">' +
-    '<div style="display:flex;justify-content:center;margin:4px 0 10px">' +
-      musicLogoHTML(id) + '</div>' +
-    '<div style="font-size:19px;font-weight:800;letter-spacing:-.2px">Conecta tu ' + svc.name + '</div>' +
-    '<p class="music-gate-sub" style="margin:7px 2px 14px">Como en Waze: inicia sesión en ' +
-    svc.name + ' y su ventana se abre aquí con tu música. Sin sesión iniciada no suena nada, ' +
-    'y dryve nunca ve ni guarda tu contraseña.</p>' +
-    '<a class="music-open-ext" style="--svc:' + svc.color + '" href="' + svc.loginUrl +
-    '" target="_blank" rel="noopener">' + wicon("external", 20) +
-    'Iniciar sesión en ' + svc.name + '</a>' +
-    '<button class="music-chip" id="music-connected" style="width:100%;margin-top:9px;min-height:50px;font-size:15px">' +
-    'Ya inicié sesión</button></div>';
-  icons();
-  renderMusicFoot(id, false);
-  $("#music-connected").addEventListener("click", function(){
-    musicEntry(id).loginDone = true;
-    saveMusic();
-    renderMusicMenu();
-    toast(svc.name + " conectado: su ventana ya suena en dryve.", 3400);
-    showMusicPlayer();
-  });
-  requestAnimationFrame(positionCompanionForMusic);
-}
-function showMusicPlayer(){
-  var id = currentMusicService();
-  var svc = MUSIC_SERVICES[id], link = musicLinkFor(id);
-  if (!musicEntry(id).loginDone){ renderMusicConnect(id); return; }
-  $("#music-panel-body").hidden = true;
-  var wrap = $("#music-frame-wrap");
-  wrap.hidden = false;
-  var saved = !!musicEntry(id).link;
-  setMusicHead(id, link
-    ? (saved ? musicKindLabel(link.kind) + " guardado" : link.label) + " · toca play y suena"
-    : "Tu música, en tu cuenta");
-  renderMusicFoot(id, true);
-  var key = id + ":" + (link ? (link.embed || link.open) : "sin-reproductor");
-  if (musicFrameKey === key){
-    syncMusicFrameHeight();
-    requestAnimationFrame(positionCompanionForMusic);
-    return;
-  }
-  musicFrameKey = key;
-  spotifyController = null;
-  $("#music-play").hidden = true;
-  wrap.innerHTML = "";
-  if (!link || !link.embed){
-    wrap.innerHTML = '<div style="padding:16px 14px 2px;background:var(--panel)">' +
-      '<p class="music-gate-sub" style="margin:0">Amazon Music no deja sonar su reproductor ' +
-      'dentro de otras apps, así que tu música se abre en tu Amazon Music con el botón de abajo, ' +
-      'como en Waze.</p></div>';
-    requestAnimationFrame(positionCompanionForMusic);
-    return;
-  }
-  if (id === "spotify"){
-    buildSpotifyPlayer(link);
-  } else {
-    var frame = document.createElement("iframe");
-    frame.src = link.embed;
-    frame.title = "Ventana de " + svc.name;
-    frame.allow = "autoplay *; encrypted-media *; clipboard-write";
-    frame.loading = "lazy";
-    frame.style.height = musicFrameHeight(id, link.kind) + "px";
-    wrap.appendChild(frame);
-  }
-  requestAnimationFrame(positionCompanionForMusic);
-}
-function syncMusicFrameHeight(){
-  var id = currentMusicService();
-  var link = musicLinkFor(id);
-  var frame = $("#music-frame-wrap iframe");
-  if (frame && link) frame.style.height = musicFrameHeight(id, link.kind) + "px";
-  requestAnimationFrame(positionCompanionForMusic);
-}
-function buildSpotifyPlayer(link){
-  var wrap = $("#music-frame-wrap");
-  var holder = document.createElement("div");
-  wrap.appendChild(holder);
-  var done = false;
-  function fallback(){
-    if (done || musicFrameKey !== "spotify:" + link.embed) return;
-    done = true;
-    wrap.innerHTML = "";
-    var frame = document.createElement("iframe");
-    frame.src = link.embed;
-    frame.title = "Reproductor de Spotify";
-    frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    frame.loading = "lazy";
-    frame.style.height = musicFrameHeight("spotify", link.kind) + "px";
-    wrap.appendChild(frame);
-  }
-  function create(){
-    if (done || !spotifyApi || musicFrameKey !== "spotify:" + link.embed) return;
-    try{
-      spotifyApi.createController(holder, {
-        uri: "spotify:" + link.kind + ":" + link.id,
-        width: "100%",
-        height: musicFrameHeight("spotify", link.kind)
-      }, function(controller){
-        if (musicFrameKey !== "spotify:" + link.embed) return;
-        done = true;
-        spotifyController = controller;
-        var playBtn = $("#music-play");
-        playBtn.hidden = false;
-        playBtn.innerHTML = wicon("play", 20);
-        playBtn.setAttribute("aria-label", "Reproducir en Spotify");
-        icons();
-        controller.addListener("playback_update", function(e){
-          spotifyPaused = !!(e && e.data && e.data.isPaused);
-          playBtn.innerHTML = wicon(spotifyPaused ? "play" : "pause", 20);
-          playBtn.setAttribute("aria-label",
-            spotifyPaused ? "Reproducir en Spotify" : "Pausar Spotify");
-          icons();
-        });
-        syncMusicFrameHeight();
-      });
-    }catch(e){ fallback(); }
-  }
-  if (spotifyApi){ create(); }
-  else{
-    if (!spotifyApiLoading){
-      spotifyApiLoading = true;
-      window.onSpotifyIframeApiReady = function(api){
-        spotifyApi = api;
-        create();
-      };
-      var script = document.createElement("script");
-      script.src = "https://open.spotify.com/embed/iframe-api/v1";
-      script.async = true;
-      script.onerror = fallback;
-      document.head.appendChild(script);
-    } else {
-      var prev = window.onSpotifyIframeApiReady;
-      window.onSpotifyIframeApiReady = function(api){
-        if (prev) prev(api);
-        spotifyApi = api;
-        create();
-      };
-    }
-  }
-  setTimeout(fallback, 4000);
-}
-function syncMusicExpandBtn(){
-  var btn = $("#music-expand");
-  btn.innerHTML = wicon(musicExpanded ? "chevronDown" : "chevronUp", 19);
-  btn.setAttribute("aria-label",
-    musicExpanded ? "Minimizar a mini reproductor" : "Abrir la ventana completa");
-  icons();
-}
-function openMusicPanel(){
-  musicPanelOpen = true;
-  musicExpanded = true;
-  $("#music-panel").classList.add("open", "expanded");
-  document.body.classList.add("music-open", "music-expanded");
-  syncMusicExpandBtn();
-  showMusicPlayer();
-}
-function closeMusicPanel(){
-  musicPanelOpen = false;
-  musicExpanded = false;
-  $("#music-panel").classList.remove("open", "expanded");
-  document.body.classList.remove("music-open", "music-expanded");
-  positionCompanionForMusic();
-  syncMusicExpandBtn();
-}
-$("#nav-music").addEventListener("click", function(){
-  if (musicPanelOpen) closeMusicPanel();
-  else openMusicPanel();
-});
-$("#music-close").addEventListener("click", closeMusicPanel);
-$("#music-expand").addEventListener("click", function(){
-  musicExpanded = !musicExpanded;
-  $("#music-panel").classList.toggle("expanded", musicExpanded);
-  document.body.classList.toggle("music-expanded", musicExpanded);
-  syncMusicExpandBtn();
-  syncMusicFrameHeight();
-});
-$("#music-play").addEventListener("click", function(){
-  if (spotifyController) spotifyController.togglePlay();
-});
-window.addEventListener("resize", positionCompanionForMusic);
-renderMusicMenu();
 syncCompanionToggle();
 syncCompanionCar();
 
@@ -9792,6 +9357,7 @@ function doGarageAction(id){
     renderGarage();
     var stage = document.querySelector(".gp-stage");
     if (stage) stage.classList.add("celebrate");
+    playDryveSound();
     toast("¡Tuyo! El " + car.name + " ya va contigo en el mapa", 3800);
     if (navigator.vibrate) navigator.vibrate([60, 40, 90]);
     return;
@@ -9800,6 +9366,7 @@ function doGarageAction(id){
   saveGarage();
   refreshVehicleMarkers();
   renderGarage();
+  playDryveSound();
   toast(id === "arrow" ? "Flecha clásica equipada" :
     "Ahora vas en tu " + carById(id).name);
 }
@@ -10380,6 +9947,7 @@ function submitReport(typeId){
       if (reportLog.length <= 4){
         awardPoints(20, "Reportaste: " + t.label);
       }
+      playDryveSound();
       toast("Reporte publicado: " + t.label + ". Dura 10 minutos; si alguien confirma que sigue ahí, se renueva.", 4600);
     }).catch(function(err){
       if (err && err.code === "permission-denied"){
@@ -10801,7 +10369,7 @@ function accountSnapshot(){
     settings: {
       appearance: appearance, accent: accentName, layer: layerMode,
       view3d: !!mapView3D, presence: !!presenceOn, transport: transport,
-      companion: !!companionOn, music: musicState
+      companion: !!companionOn
     }
   };
   var bd = birthdateForSnapshot();
@@ -10841,8 +10409,7 @@ function validSettings(s, fallback){
     presence: typeof s.presence === "boolean" ? s.presence : fallback.presence,
     transport: ["driving","transit","bicycling","walking"].indexOf(s.transport) !== -1
       ? s.transport : fallback.transport,
-    companion: typeof s.companion === "boolean" ? s.companion : fallback.companion,
-    music: s.music ? cleanMusicState(s.music) : fallback.music
+    companion: typeof s.companion === "boolean" ? s.companion : fallback.companion
   };
 }
 function mergeCloudData(cloud){
@@ -10927,11 +10494,6 @@ function applyAccountData(data){
       companionOn = data.settings.companion;
       store("dryve.companion", companionOn);
       if (typeof syncCompanionToggle === "function") syncCompanionToggle();
-    }
-    if (data.settings.music){
-      musicState = cleanMusicState(data.settings.music);
-      store("dryve.music", musicState);
-      if (typeof renderMusicMenu === "function") renderMusicMenu();
     }
     syncAppearanceUI();
     if (map) applyMapStyle();
@@ -11478,6 +11040,7 @@ function showHomeWorkPicker(kind){
   function choose(place){
     var clean = cleanCloudPlace(place);
     setHwPlace(kind, clean);
+    playDryveSound();
     toast(label + (kind === "home" ? " guardada" : " guardado") +
       (accountUser ? " en tu cuenta" : ""));
     selectPlace(clean, true);
